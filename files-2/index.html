@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Fitness Real — Sin Excusas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-bolt">⚡</span>
+        <span class="logo-text">FITNESS<span class="logo-accent">REAL</span></span>
+      </div>
+      <div class="header-right">
+        <div class="tone-wrap">
+          <button class="tone-btn active" data-tone="motivador" title="Motivador">🔥</button>
+          <button class="tone-btn" data-tone="estricto" title="Estricto">💀</button>
+          <button class="tone-btn" data-tone="amigable" title="Amigable">😎</button>
+        </div>
+        <div class="usage-pill" id="usagePill">
+          <span id="usageCount">0</span>/3
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="hero-eyebrow">Para los que van en serio</p>
+    <h1 class="hero-title">Análisis real.<br><span class="hero-accent">Cero boludeces.</span></h1>
+    <p class="hero-sub">Tu entrenador de gym en el teléfono. Directo, sin IA genérica, sin excusas.</p>
+    <div class="hero-chips">
+      <span class="chip">📋 Rutina</span>
+      <span class="chip">🥩 Dieta</span>
+      <span class="chip">🚫 Excusas</span>
+      <span class="chip">⚙️ Generador</span>
+    </div>
+  </section>
+
+  <nav class="tools-nav">
+    <button class="tool-btn active" data-tool="rutina"><span class="ti">📋</span><span class="tl">Rutina</span></button>
+    <button class="tool-btn" data-tool="dieta"><span class="ti">🥩</span><span class="tl">Dieta</span></button>
+    <button class="tool-btn" data-tool="excusas"><span class="ti">🚫</span><span class="tl">Excusas</span></button>
+    <button class="tool-btn" data-tool="generador"><span class="ti">⚙️</span><span class="tl">Generar</span></button>
+  </nav>
+
+  <main class="main">
+
+    <section id="tool-rutina" class="tool-section active">
+      <div class="sec-head">
+        <h2>📋 Analizá tu Rutina</h2>
+        <p>Pegá lo que hacés en la semana. Te digo qué está mal, por qué y cómo arreglarlo hoy mismo.</p>
+      </div>
+      <div class="layout">
+        <div class="input-col">
+          <label class="lbl">TU RUTINA SEMANAL</label>
+          <textarea id="rutinaInput" class="area" placeholder="Lunes: Pecho – Press banca 4x10, Aperturas 3x12, Fondos 3x10&#10;Martes: Espalda – Dominadas 4x8, Remo 4x10&#10;Miércoles: Piernas – Sentadilla 4x8, Prensa 3x12&#10;Jueves: Hombros – Press militar 4x10, Laterales 4x15&#10;Viernes: Brazos – Curl 4x12, Extensión 4x12&#10;Finde: Descanso"></textarea>
+          <button class="go-btn" onclick="analyzeRutina()">ANALIZAR RUTINA <span>→</span></button>
+        </div>
+        <div id="rutinaResult" class="result-col hidden"></div>
+      </div>
+    </section>
+
+    <section id="tool-dieta" class="tool-section hidden">
+      <div class="sec-head">
+        <h2>🥩 Analizá tu Dieta</h2>
+        <p>Escribí todo lo que comiste hoy. Sin juzgarte, pero con la verdad.</p>
+      </div>
+      <div class="layout">
+        <div class="input-col">
+          <div class="row-fields">
+            <div class="fgroup">
+              <label class="lbl">PESO (kg)</label>
+              <input type="number" id="dietPeso" class="sfield" placeholder="75" min="40" max="200" />
+            </div>
+            <div class="fgroup">
+              <label class="lbl">OBJETIVO</label>
+              <select id="dietObjetivo" class="sfield">
+                <option value="volumen">Ganar músculo</option>
+                <option value="definicion">Bajar grasa</option>
+                <option value="mantenimiento">Mantener peso</option>
+              </select>
+            </div>
+          </div>
+          <label class="lbl">LO QUE COMISTE HOY</label>
+          <textarea id="dietaInput" class="area" placeholder="Desayuno: 2 tostadas con manteca y mermelada, café con leche y azúcar&#10;Almuerzo: Milanesa de pollo con ensalada y jugo&#10;Merienda: 10 galletitas rellenas y mate dulce&#10;Cena: Fideos con salsa y mucho queso, pan"></textarea>
+          <button class="go-btn" onclick="analyzeDieta()">ANALIZAR DIETA <span>→</span></button>
+        </div>
+        <div id="dietaResult" class="result-col hidden"></div>
+      </div>
+    </section>
+
+    <section id="tool-excusas" class="tool-section hidden">
+      <div class="sec-head">
+        <h2>🚫 Destruí tu Excusa</h2>
+        <p>Escribí por qué no entrenaste. Ojo que no te voy a dar la razón.</p>
+      </div>
+      <div class="layout">
+        <div class="input-col">
+          <label class="lbl">TU EXCUSA</label>
+          <textarea id="excusaInput" class="area area-short" placeholder="Ej: Llegué cansado del trabajo y encima llovía, así que dije para mañana..."></textarea>
+          <button class="go-btn btn-red" onclick="destroyExcusa()">DESTRUIR EXCUSA <span>→</span></button>
+        </div>
+        <div id="excusaResult" class="result-col hidden"></div>
+      </div>
+    </section>
+
+    <section id="tool-generador" class="tool-section hidden">
+      <div class="sec-head">
+        <h2>⚙️ Generá tu Rutina</h2>
+        <p>Decime cuánto tiempo tenés y qué buscás. Te armo algo que realmente se pueda hacer.</p>
+      </div>
+      <div class="layout">
+        <div class="input-col">
+          <div class="gen-grid">
+            <div class="fgroup">
+              <label class="lbl">TIEMPO</label>
+              <select id="genTiempo" class="sfield">
+                <option value="30">30 minutos</option>
+                <option value="45" selected>45 minutos</option>
+                <option value="60">60 minutos</option>
+                <option value="90">90 minutos</option>
+              </select>
+            </div>
+            <div class="fgroup">
+              <label class="lbl">OBJETIVO</label>
+              <select id="genObjetivo" class="sfield">
+                <option value="musculo">Ganar músculo</option>
+                <option value="grasa">Bajar grasa</option>
+              </select>
+            </div>
+            <div class="fgroup">
+              <label class="lbl">NIVEL</label>
+              <select id="genNivel" class="sfield">
+                <option value="principiante">Principiante</option>
+                <option value="intermedio" selected>Intermedio</option>
+                <option value="avanzado">Avanzado</option>
+              </select>
+            </div>
+            <div class="fgroup">
+              <label class="lbl">FOCO</label>
+              <select id="genDia" class="sfield">
+                <option value="full">Full Body</option>
+                <option value="pecho">Pecho + Tríceps</option>
+                <option value="espalda">Espalda + Bíceps</option>
+                <option value="piernas">Piernas</option>
+                <option value="hombros">Hombros + Core</option>
+              </select>
+            </div>
+          </div>
+          <button class="go-btn btn-green" onclick="generateRutina()">GENERAR RUTINA <span>→</span></button>
+        </div>
+        <div id="generadorResult" class="result-col hidden"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>⚡ Fitness Real · Basado en evidencia, no en mitos del gym · No somos médicos</p>
+  </footer>
+
+  <!-- PAYWALL -->
+  <div id="paywallOverlay" class="paywall hidden">
+    <div class="paywall-box">
+      <button class="pw-close" onclick="closePaywall()">✕</button>
+      <div class="pw-icon">🔒</div>
+      <h3 class="pw-title">Límite diario alcanzado</h3>
+      <p class="pw-sub">Usaste tus 3 análisis gratis de hoy. Volvé mañana o desbloqueá acceso ilimitado ahora.</p>
+      <div class="pw-price">
+        <span class="pw-amount">USD 5</span>
+        <span class="pw-period">/ mes</span>
+      </div>
+      <ul class="pw-perks">
+        <li><span class="pk">✅</span>Análisis ilimitados por día</li>
+        <li><span class="pk">✅</span>Historial de rutinas guardado</li>
+        <li><span class="pk">✅</span>Planes semanales personalizados</li>
+        <li><span class="pk">✅</span>Sin publicidad, sin esperas</li>
+      </ul>
+      <button class="pw-upgrade" onclick="handleUpgrade()">DESBLOQUEAR ACCESO ILIMITADO →</button>
+      <p class="pw-reset">Tus usos gratis se reinician a medianoche.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
